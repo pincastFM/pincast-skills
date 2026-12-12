@@ -1,5 +1,5 @@
 # Copies https://docs.pincast.fm/skill.md into skills/pincast/SKILL.md and commits it when it changed.
-# Runs every six hours, by hand (Actions tab or `gh workflow run sync-skill.yml -R pincastFM/skills`),
+# Runs every six hours, by hand (Actions tab or `gh workflow run sync-skill.yml -R pincastFM/pincast-skills`),
 # or on a repository_dispatch of type skill-changed sent after a docs deploy.
 # GitHub turns off scheduled workflows in a public repository after 60 days with no commits:
 # if the skill hasn't changed in that time, turn the workflow on again in the Actions tab.
@@ -36,7 +36,7 @@ jobs:
           TMP="$(mktemp)"
           curl -fsSL --retry 3 --retry-delay 10 --max-time 60 \
             -H 'Accept: text/markdown, text/plain' \
-            -A 'pincast-skills-sync (+https://github.com/pincastFM/skills)' \
+            -A 'pincast-skills-sync (+https://github.com/pincastFM/pincast-skills)' \
             "$SRC" -o "$TMP"
 
           # Refuse anything that isn't the skill: an error page, an empty answer, a renamed skill.

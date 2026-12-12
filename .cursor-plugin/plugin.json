@@ -7,7 +7,7 @@
     "name": "Pincast"
   },
   "homepage": "https://docs.pincast.fm",
-  "repository": "https://github.com/pincastFM/skills",
+  "repository": "https://github.com/pincastFM/pincast-skills",
   "license": "MIT",
   "keywords": [
     "pincast",

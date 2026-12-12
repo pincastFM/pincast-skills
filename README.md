@@ -3,7 +3,7 @@
 Your coding agent can build a scavenger hunt, a walking tour, a park trail or a mural walk where people collect a card at each place they find. With this skill it builds them on Pincast: your app decides when a person is at a place, and Pincast records the card and keeps each person's cards, so the app needs no cards table or collections table of its own.
 
 ```sh
-npx skills add pincastFM/skills
+npx skills add pincastFM/pincast-skills
 ```
 
 The `skills` command installs it for the coding agent you use, such as Claude Code, Codex or Grok Build (formerly Cursor). You need no Pincast account: your agent makes a test app without one.
@@ -13,7 +13,7 @@ The `skills` command installs it for the coding agent you use, such as Claude Co
 In Claude Code you can add it as a plugin instead:
 
 ```
-/plugin marketplace add pincastFM/skills
+/plugin marketplace add pincastFM/pincast-skills
 /plugin install pincast@pincast
 ```
 
