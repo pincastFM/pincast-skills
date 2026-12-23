@@ -5,7 +5,7 @@ With this plugin, Claude can build a scavenger hunt, a walking tour, a park trai
 ## What it adds
 
 - **A skill** that teaches Claude the Pincast API: card sets, collects, sign-in, errors and retries.
-- **The Pincast connector**, a remote MCP server at `https://mcp.pincast.fm/connector`. Claude uses it to search the Pincast docs, explain an error code, and register card sets and record collects on your test app. The server takes test keys only and refuses live keys.
+- **The Pincast connector**, a remote MCP server at `https://mcp.pincast.fm/connector`. Claude uses it to search the Pincast docs, explain an error code, list Pincast's public apps, and tell you how to make a test app. With your test key, it registers card sets, records collects and reads them back on that test app. If you sign in with Pincast, it can list the apps you own. The server takes test keys only and refuses live keys.
 
 The plugin is text and one connector address. It has no scripts, hooks or commands, and it installs no packages.
 
@@ -24,10 +24,10 @@ Then give Claude a task, such as:
 
 ## Where your data goes
 
-- `https://mcp.pincast.fm/connector`, the Pincast MCP server. Claude sends it docs searches and error codes. With your test key, it also sends the key, your test app's card sets, and collects for made-up test people. The server passes those to the Pincast API at `https://api.pincast.fm`.
+- `https://mcp.pincast.fm/connector`, the Pincast MCP server. Claude sends it docs searches and error codes. If you enter a test key, the plugin sends the key with every request to this server. Claude can then also send your test app's card sets, and collects for made-up test people. The server passes the key, card sets and collects to the Pincast API at `https://api.pincast.fm`.
 - `https://id.pincast.fm`, Pincast's sign-in, only if you ask Claude to list the apps you own.
 
-The app you build is separate from the plugin. Its server calls `https://api.pincast.fm` with its own key, and sends the ID token of each person who signs in to it.
+The app you build is separate from the plugin. Its server calls `https://api.pincast.fm` with its own key. It sends your card sets and, each time a person collects a card, which card, when, and that person's ID (a guest ID until they sign in). When a person signs in with Pincast, it also sends their ID token.
 
 Pincast runs all of these addresses. The privacy policy is at https://pincast.fm/privacy.
 
@@ -45,7 +45,7 @@ This branch holds the plugin for Claude's directory. The repository's main branc
 
 ## Cost
 
-Building on Pincast is free: keys, sign-in, test apps and a listing cost nothing.
+Building on Pincast is free: keys, sign-in, test apps and a listing in Pincast's public app directory cost nothing.
 
 ## Help
 
