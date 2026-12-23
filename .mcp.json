@@ -2,7 +2,7 @@
   "mcpServers": {
     "pincast": {
       "type": "http",
-      "url": "https://mcp.pincast.fm/mcp",
+      "url": "https://mcp.pincast.fm/connector",
       "headers": {
         "X-Pincast-Key": "${user_config.pincast_key}"
       }

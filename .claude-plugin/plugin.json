@@ -22,11 +22,11 @@
     "stamps",
     "badges"
   ],
-  "version": "0.2.0",
+  "version": "0.3.0",
   "userConfig": {
     "pincast_key": {
       "title": "Pincast test key",
-      "description": "Optional. A Pincast test key (pck_test-...) for the MCP server's key tools. Leave it empty to use the pincast command, which reads the key from your project's .env.",
+      "description": "Optional. A Pincast test key (pck_test-...), made on your Pincast dashboard. The plugin sends it to the Pincast MCP server so Claude can register your test app's card sets and record test collects. Leave it empty to search the docs only.",
       "type": "string",
       "sensitive": true,
       "required": false
